@@ -96,6 +96,8 @@ The automated tests use a fake CLI and fake Google APIs. They cover this server'
 
 If you need guaranteed capacity, use a cloud GPU provider. Colab can refuse a GPU or end a session at any time.
 
+Use it with a paid plan or a positive compute unit balance. Colab [restricts some uses outside the notebook](https://research.google.com/colaboratory/faq.html#disallowed-activities) for free accounts and forbids others for everyone.
+
 ## How it works
 
 ```
