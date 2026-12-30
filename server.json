@@ -3,12 +3,12 @@
   "name": "io.github.DaviLuisSantos/colab-agent-mcp",
   "title": "Colab Agent MCP",
   "description": "Run code on Google Colab GPUs (T4, L4, A100) and edit Colab notebooks from a headless server.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": { "url": "https://github.com/DaviLuisSantos/colab-agent-mcp", "source": "github" },
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/daviluissantos/colab-agent-mcp:0.1.0",
+      "identifier": "ghcr.io/daviluissantos/colab-agent-mcp:0.1.1",
       "transport": {
         "type": "streamable-http",
         "url": "http://127.0.0.1:8908/mcp",

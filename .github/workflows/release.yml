@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: The tag must match server.json
-        run: test "v$(jq -r .version server.json)" = "$GITHUB_REF_NAME" && jq -e --arg i "$IMAGE:${GITHUB_REF_NAME#v}" '.packages[0].identifier == $i' server.json
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT" && test "v$(jq -r .version server.json)" = "$GITHUB_REF_NAME" && jq -e --arg i "$IMAGE:${GITHUB_REF_NAME#v}" '.packages[0].identifier == $i' server.json
       - run: docker build --target test -t test . && docker run --rm test
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -37,9 +38,7 @@ jobs:
           provenance: false
           tags: |
             ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ github.ref_name }}
-      - name: Tag without the v
-        run: docker buildx imagetools create -t "$IMAGE:${GITHUB_REF_NAME#v}" "$IMAGE@${{ steps.push.outputs.digest }}"
+            ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-name: ${{ env.IMAGE }}
