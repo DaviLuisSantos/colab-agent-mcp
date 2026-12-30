@@ -80,7 +80,7 @@ On 30 December 2026, with one Google AI Pro account, through the MCP tools:
 | G4 | not started | Refused: Google had no capacity (`NO_RUNTIMES`) |
 | H100 | not tested | The account is not eligible |
 
-The longest real job so far ran for about 18 minutes. Jobs longer than one hour, which outlive the access token of the machine, are still being tested.
+A 70-minute CPU job, which outlives the one-hour access token of the machine, also completed with all its output, and the machine was stopped at the end. That run used the private version this project comes from.
 
 The automated tests use a fake CLI and fake Google APIs. They cover this server's logic, not changes on Google's side.
 
