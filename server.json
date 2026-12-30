@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DaviLuisSantos/colab-agent-mcp",
+  "title": "Colab Agent MCP",
+  "description": "Run code on Google Colab GPUs (T4, L4, A100) and edit Colab notebooks from a headless server.",
+  "version": "0.1.0",
+  "repository": { "url": "https://github.com/DaviLuisSantos/colab-agent-mcp", "source": "github" },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/daviluissantos/colab-agent-mcp:0.1.0",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8908/mcp",
+        "headers": [
+          { "name": "Authorization", "description": "Bearer followed by the value of COLAB_MCP_TOKEN", "isRequired": true, "isSecret": true }
+        ]
+      },
+      "environmentVariables": [
+        { "name": "COLAB_MCP_TOKEN", "description": "Bearer token that clients must send, 32 characters or more", "isRequired": true, "isSecret": true },
+        { "name": "COLAB_MCP_IDLE_MINUTES", "description": "Minutes without use before a machine is stopped", "default": "30" }
+      ]
+    }
+  ]
+}

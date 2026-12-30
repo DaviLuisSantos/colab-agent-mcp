@@ -1,0 +1,19 @@
+services:
+  colab-agent-mcp:
+    build:
+      context: .
+      target: runtime
+    image: ghcr.io/daviluissantos/colab-agent-mcp:latest
+    restart: unless-stopped
+    init: true
+    read_only: true
+    user: "1000:1000"          # must own ./state and ./files
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    env_file: .env
+    volumes:
+      - ./state:/state         # tokens, job database, notebook backups
+      - ./files:/files         # file exchange with the Colab machines
+    ports:
+      - "127.0.0.1:8908:8000"
