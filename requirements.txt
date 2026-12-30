@@ -1,4 +1,4 @@
 fastmcp==4.1.6
-google-auth==2.41.1
+google-auth==2.63.7
 google-auth-oauthlib==1.2.3
 requests==2.34.2
